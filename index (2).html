@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helados Bon - Sabor Dominicano</title>
+<meta name="description" content="Helados Bon ofrece deliciosos helados artesanales y postres en República Dominicana.">
+
+<style>
+:root {
+    --color-primario: #e4002b;
+    --color-secundario: #fff5f7;
+    --color-texto: #333;
+    --color-blanco: #ffffff;
+}
+
+body.dark {
+    --color-secundario: #121212;
+    --color-texto: #f5f5f5;
+    --color-blanco: #1e1e1e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--color-secundario);
+    color: var(--color-texto);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Skip link */
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 10px;
+    background: var(--color-primario);
+    color: white;
+    padding: 8px;
+}
+.skip-link:focus {
+    left: 10px;
+}
+
+/* Header */
+header {
+    background: var(--color-primario);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 2.3rem;
+    animation: bounce 1.2s ease;
+}
+
+@keyframes bounce {
+    0% {transform: translateY(-15px);}
+    50% {transform: translateY(5px);}
+    100% {transform: translateY(0);}
+}
+
+.toggle-mode {
+    margin-top: 10px;
+    background: white;
+    color: var(--color-primario);
+    font-weight: bold;
+}
+
+main {
+    padding: 20px;
+}
+
+/* Servicios */
+.servicios {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card {
+    background: var(--color-blanco);
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Botones */
+button {
+    background: var(--color-primario);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Formulario */
+form {
+    background: var(--color-blanco);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+}
+
+/* Footer */
+footer {
+    background: var(--color-primario);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+/* Responsive */
+@media (min-width: 900px) {
+    .servicios {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+<header>
+    <h1>Helados Bon</h1>
+    <p>El sabor que nos une 🍦</p>
+    <button class="toggle-mode" onclick="toggleDarkMode()">🌙 Cambiar modo</button>
+</header>
+
+<main id="contenido">
+
+<section>
+    <h2>Nuestros Productos</h2>
+    <p id="contador">Este mes hemos servido +0 clientes felices</p>
+
+    <div class="servicios">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f" alt="Helado de vainilla con frutas">
+            <h3>Helados Artesanales</h3>
+            <p>Sabores tropicales y clásicos.</p>
+            <button>Ver sabores</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371" alt="Batida de fresa">
+            <h3>Batidas</h3>
+            <p>Refrescantes y deliciosas.</p>
+            <button>Ordenar</button>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1505253213348-cd54c1d0d3b5" alt="Pastel helado decorado">
+            <h3>Postres Especiales</h3>
+            <p>Perfectos para cualquier ocasión.</p>
+            <button>Descubrir</button>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Ubicación</h2>
+    <iframe 
+        src="https://www.google.com/maps?q=Helados+Bon+Santo+Domingo&output=embed"
+        width="100%" height="300"
+        style="border:0; border-radius:15px;"
+        loading="lazy"
+        title="Mapa Helados Bon">
+    </iframe>
+</section>
+
+<section>
+    <h2>Contáctanos</h2>
+    <form>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre">
+
+        <label for="correo">Correo:</label>
+        <input type="email" id="correo" name="correo">
+
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje" name="mensaje"></textarea>
+
+        <button type="submit">Enviar</button>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Helados Bon - Proyecto Académico</p>
+</footer>
+
+<script>
+// Contador dinámico
+let contador = 0;
+let meta = 200;
+
+let intervalo = setInterval(() => {
+    contador++;
+    document.getElementById("contador").textContent =
+    "Este mes hemos servido +" + contador + " clientes felices";
+
+    if (contador >= meta) clearInterval(intervalo);
+}, 15);
+
+// Modo oscuro automático
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.body.classList.add("dark");
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
